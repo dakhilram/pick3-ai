@@ -1,93 +1,93 @@
 {
   "schema_version": 9,
-  "generated_at": "2026-12-08T05:24:17.913924+00:00",
+  "generated_at": "2026-12-08T16:43:31.218495+00:00",
   "source": "https://www.texaslottery.com/export/sites/lottery/Games/Pick_3/Winning_Numbers/",
   "model": "shared_frequency_v2",
   "processed": {
-    "morning": "2026-12-07",
+    "morning": "2026-12-08",
     "day": "2026-12-07",
     "evening": "2026-12-07",
     "night": "2026-12-07"
   },
   "sessions": {
     "morning": {
-      "last_draw": "2026-12-07",
-      "latest_result": "601",
-      "draws": 4147,
-      "target_draw": "2026-12-08T10:00:00-06:00",
+      "last_draw": "2026-12-08",
+      "latest_result": "766",
+      "draws": 4148,
+      "target_draw": "2026-12-09T10:00:00-06:00",
       "predictions": [
         {
           "group": "049",
           "representative": "490",
-          "model_probability": 0.007714585,
-          "exact_probability": 0.002077783,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "034",
-          "representative": "340",
-          "model_probability": 0.007537159,
-          "exact_probability": 0.001788766,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "349",
-          "representative": "394",
-          "model_probability": 0.007463173,
-          "exact_probability": 0.001713394,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "046",
-          "representative": "460",
-          "model_probability": 0.007419744,
-          "exact_probability": 0.001779251,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "048",
-          "representative": "480",
-          "model_probability": 0.00737124,
-          "exact_probability": 0.001629985,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "489",
-          "representative": "498",
-          "model_probability": 0.007318407,
-          "exact_probability": 0.001608708,
+          "model_probability": 0.007525498,
+          "exact_probability": 0.002036857,
           "fair_probability": 0.006
         },
         {
           "group": "469",
           "representative": "496",
-          "model_probability": 0.007292832,
-          "exact_probability": 0.001596115,
+          "model_probability": 0.007439971,
+          "exact_probability": 0.001684264,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "046",
+          "representative": "460",
+          "model_probability": 0.007418962,
+          "exact_probability": 0.00178225,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "349",
+          "representative": "394",
+          "model_probability": 0.007353482,
+          "exact_probability": 0.001678967,
           "fair_probability": 0.006
         },
         {
           "group": "346",
           "representative": "364",
-          "model_probability": 0.007212313,
-          "exact_probability": 0.001467217,
+          "model_probability": 0.007304861,
+          "exact_probability": 0.001469096,
           "fair_probability": 0.006
         },
         {
-          "group": "039",
-          "representative": "390",
-          "model_probability": 0.007188478,
-          "exact_probability": 0.00211372,
+          "group": "034",
+          "representative": "340",
+          "model_probability": 0.00729447,
+          "exact_probability": 0.001680374,
           "fair_probability": 0.006
         },
         {
-          "group": "348",
-          "representative": "348",
-          "model_probability": 0.007180023,
-          "exact_probability": 0.001384938,
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007272023,
+          "exact_probability": 0.001608708,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "468",
+          "representative": "468",
+          "model_probability": 0.007227855,
+          "exact_probability": 0.00140762,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "048",
+          "representative": "480",
+          "model_probability": 0.007188568,
+          "exact_probability": 0.001597879,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "249",
+          "representative": "492",
+          "model_probability": 0.007115383,
+          "exact_probability": 0.001832227,
           "fair_probability": 0.006
         }
       ],
-      "published_at": "2026-12-08T05:24:17.913924+00:00"
+      "published_at": "2026-12-08T16:43:31.218495+00:00"
     },
     "day": {
       "last_draw": "2026-12-07",
@@ -145,13 +145,6 @@
           "fair_probability": 0.006
         },
         {
-          "group": "049",
-          "representative": "490",
-          "model_probability": 0.007165006,
-          "exact_probability": 0.001980017,
-          "fair_probability": 0.006
-        },
-        {
           "group": "248",
           "representative": "428",
           "model_probability": 0.00715535,
@@ -159,14 +152,21 @@
           "fair_probability": 0.006
         },
         {
-          "group": "234",
-          "representative": "432",
-          "model_probability": 0.007070853,
-          "exact_probability": 0.001484929,
+          "group": "469",
+          "representative": "496",
+          "model_probability": 0.007112952,
+          "exact_probability": 0.001699949,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "049",
+          "representative": "490",
+          "model_probability": 0.007092274,
+          "exact_probability": 0.001980017,
           "fair_probability": 0.006
         }
       ],
-      "published_at": "2026-12-08T05:24:17.913924+00:00"
+      "published_at": "2026-12-08T16:43:31.218495+00:00"
     },
     "evening": {
       "last_draw": "2026-12-07",
@@ -217,24 +217,10 @@
           "fair_probability": 0.006
         },
         {
-          "group": "134",
-          "representative": "314",
-          "model_probability": 0.007120888,
-          "exact_probability": 0.001456118,
-          "fair_probability": 0.006
-        },
-        {
           "group": "248",
           "representative": "482",
           "model_probability": 0.007098475,
           "exact_probability": 0.00146673,
-          "fair_probability": 0.006
-        },
-        {
-          "group": "034",
-          "representative": "430",
-          "model_probability": 0.007081766,
-          "exact_probability": 0.001754693,
           "fair_probability": 0.006
         },
         {
@@ -243,9 +229,23 @@
           "model_probability": 0.007052598,
           "exact_probability": 0.001829102,
           "fair_probability": 0.006
+        },
+        {
+          "group": "134",
+          "representative": "314",
+          "model_probability": 0.007042149,
+          "exact_probability": 0.001456118,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "034",
+          "representative": "430",
+          "model_probability": 0.00702366,
+          "exact_probability": 0.001754693,
+          "fair_probability": 0.006
         }
       ],
-      "published_at": "2026-12-08T05:24:17.913924+00:00"
+      "published_at": "2026-12-08T16:43:31.218495+00:00"
     },
     "night": {
       "last_draw": "2026-12-07",
@@ -277,15 +277,22 @@
         {
           "group": "468",
           "representative": "846",
-          "model_probability": 0.007642809,
-          "exact_probability": 0.001376261,
+          "model_probability": 0.007714902,
+          "exact_probability": 0.001412352,
           "fair_probability": 0.006
         },
         {
           "group": "469",
           "representative": "496",
-          "model_probability": 0.007545991,
-          "exact_probability": 0.001803231,
+          "model_probability": 0.007616651,
+          "exact_probability": 0.001850519,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "246",
+          "representative": "462",
+          "model_probability": 0.007559166,
+          "exact_probability": 0.001508101,
           "fair_probability": 0.006
         },
         {
@@ -296,35 +303,28 @@
           "fair_probability": 0.006
         },
         {
-          "group": "246",
-          "representative": "462",
-          "model_probability": 0.007495197,
-          "exact_probability": 0.001508101,
-          "fair_probability": 0.006
-        },
-        {
           "group": "689",
           "representative": "896",
-          "model_probability": 0.007342828,
-          "exact_probability": 0.00175044,
+          "model_probability": 0.007411364,
+          "exact_probability": 0.001796343,
           "fair_probability": 0.006
         },
         {
           "group": "268",
           "representative": "862",
-          "model_probability": 0.007290378,
+          "model_probability": 0.007352397,
           "exact_probability": 0.00146395,
           "fair_probability": 0.006
         },
         {
-          "group": "048",
-          "representative": "840",
-          "model_probability": 0.007252658,
-          "exact_probability": 0.001369043,
+          "group": "269",
+          "representative": "692",
+          "model_probability": 0.007266443,
+          "exact_probability": 0.001763104,
           "fair_probability": 0.006
         }
       ],
-      "published_at": "2026-12-08T05:24:17.913924+00:00"
+      "published_at": "2026-12-08T16:43:31.218495+00:00"
     }
   },
   "forecasts": [
@@ -38511,6 +38511,338 @@
           "fair_probability": 0.006
         }
       ]
+    },
+    {
+      "session": "morning",
+      "target_draw": "2026-12-09",
+      "published_at": "2026-12-08T16:43:31.218495+00:00",
+      "source_through": {
+        "morning": "2026-12-08",
+        "day": "2026-12-07",
+        "evening": "2026-12-07",
+        "night": "2026-12-07"
+      },
+      "predictions": [
+        {
+          "group": "049",
+          "representative": "490",
+          "model_probability": 0.007525498,
+          "exact_probability": 0.002036857,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "469",
+          "representative": "496",
+          "model_probability": 0.007439971,
+          "exact_probability": 0.001684264,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "046",
+          "representative": "460",
+          "model_probability": 0.007418962,
+          "exact_probability": 0.00178225,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "349",
+          "representative": "394",
+          "model_probability": 0.007353482,
+          "exact_probability": 0.001678967,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "346",
+          "representative": "364",
+          "model_probability": 0.007304861,
+          "exact_probability": 0.001469096,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "034",
+          "representative": "340",
+          "model_probability": 0.00729447,
+          "exact_probability": 0.001680374,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007272023,
+          "exact_probability": 0.001608708,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "468",
+          "representative": "468",
+          "model_probability": 0.007227855,
+          "exact_probability": 0.00140762,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "048",
+          "representative": "480",
+          "model_probability": 0.007188568,
+          "exact_probability": 0.001597879,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "249",
+          "representative": "492",
+          "model_probability": 0.007115383,
+          "exact_probability": 0.001832227,
+          "fair_probability": 0.006
+        }
+      ]
+    },
+    {
+      "session": "day",
+      "target_draw": "2026-12-08",
+      "published_at": "2026-12-08T16:43:31.218495+00:00",
+      "source_through": {
+        "morning": "2026-12-08",
+        "day": "2026-12-07",
+        "evening": "2026-12-07",
+        "night": "2026-12-07"
+      },
+      "predictions": [
+        {
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007803737,
+          "exact_probability": 0.001960477,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "249",
+          "representative": "492",
+          "model_probability": 0.007626352,
+          "exact_probability": 0.001853009,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "349",
+          "representative": "394",
+          "model_probability": 0.007567854,
+          "exact_probability": 0.001741652,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "289",
+          "representative": "892",
+          "model_probability": 0.007541248,
+          "exact_probability": 0.001757831,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "389",
+          "representative": "398",
+          "model_probability": 0.007535171,
+          "exact_probability": 0.001913275,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "239",
+          "representative": "392",
+          "model_probability": 0.007344718,
+          "exact_probability": 0.001808394,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "348",
+          "representative": "438",
+          "model_probability": 0.007198963,
+          "exact_probability": 0.001571049,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "248",
+          "representative": "428",
+          "model_probability": 0.00715535,
+          "exact_probability": 0.001371001,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "469",
+          "representative": "496",
+          "model_probability": 0.007112952,
+          "exact_probability": 0.001699949,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "049",
+          "representative": "490",
+          "model_probability": 0.007092274,
+          "exact_probability": 0.001980017,
+          "fair_probability": 0.006
+        }
+      ]
+    },
+    {
+      "session": "evening",
+      "target_draw": "2026-12-08",
+      "published_at": "2026-12-08T16:43:31.218495+00:00",
+      "source_through": {
+        "morning": "2026-12-08",
+        "day": "2026-12-07",
+        "evening": "2026-12-07",
+        "night": "2026-12-07"
+      },
+      "predictions": [
+        {
+          "group": "349",
+          "representative": "394",
+          "model_probability": 0.007488012,
+          "exact_probability": 0.001558822,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "348",
+          "representative": "438",
+          "model_probability": 0.007412909,
+          "exact_probability": 0.001427682,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007372265,
+          "exact_probability": 0.001692894,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "389",
+          "representative": "398",
+          "model_probability": 0.007252827,
+          "exact_probability": 0.001687677,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "234",
+          "representative": "432",
+          "model_probability": 0.007233948,
+          "exact_probability": 0.00154732,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "249",
+          "representative": "492",
+          "model_probability": 0.007158293,
+          "exact_probability": 0.001834756,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "248",
+          "representative": "482",
+          "model_probability": 0.007098475,
+          "exact_probability": 0.00146673,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "239",
+          "representative": "392",
+          "model_probability": 0.007052598,
+          "exact_probability": 0.001829102,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "134",
+          "representative": "314",
+          "model_probability": 0.007042149,
+          "exact_probability": 0.001456118,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "034",
+          "representative": "430",
+          "model_probability": 0.00702366,
+          "exact_probability": 0.001754693,
+          "fair_probability": 0.006
+        }
+      ]
+    },
+    {
+      "session": "night",
+      "target_draw": "2026-12-08",
+      "published_at": "2026-12-08T16:43:31.218495+00:00",
+      "source_through": {
+        "morning": "2026-12-08",
+        "day": "2026-12-07",
+        "evening": "2026-12-07",
+        "night": "2026-12-07"
+      },
+      "predictions": [
+        {
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007840811,
+          "exact_probability": 0.001733876,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "248",
+          "representative": "842",
+          "model_probability": 0.007774628,
+          "exact_probability": 0.001556715,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "249",
+          "representative": "492",
+          "model_probability": 0.007726824,
+          "exact_probability": 0.002039669,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "468",
+          "representative": "846",
+          "model_probability": 0.007714902,
+          "exact_probability": 0.001412352,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "469",
+          "representative": "496",
+          "model_probability": 0.007616651,
+          "exact_probability": 0.001850519,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "246",
+          "representative": "462",
+          "model_probability": 0.007559166,
+          "exact_probability": 0.001508101,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "289",
+          "representative": "892",
+          "model_probability": 0.007517485,
+          "exact_probability": 0.001979956,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "689",
+          "representative": "896",
+          "model_probability": 0.007411364,
+          "exact_probability": 0.001796343,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "268",
+          "representative": "862",
+          "model_probability": 0.007352397,
+          "exact_probability": 0.00146395,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "269",
+          "representative": "692",
+          "model_probability": 0.007266443,
+          "exact_probability": 0.001763104,
+          "fair_probability": 0.006
+        }
+      ]
     }
   ],
   "results": [
@@ -51911,6 +52243,91 @@
       "fair_top_1": 0.006,
       "fair_top_5": 0.03,
       "estimated_coverage": 0.073902
+    },
+    {
+      "session": "morning",
+      "draw_date": "2026-12-08",
+      "actual": "766",
+      "verified_at": "2026-12-08T16:43:31.218495+00:00",
+      "published_at": "2026-12-08T05:24:17.913924+00:00",
+      "predictions": [
+        {
+          "group": "049",
+          "representative": "490",
+          "model_probability": 0.007714585,
+          "exact_probability": 0.002077783,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "034",
+          "representative": "340",
+          "model_probability": 0.007537159,
+          "exact_probability": 0.001788766,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "349",
+          "representative": "394",
+          "model_probability": 0.007463173,
+          "exact_probability": 0.001713394,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "046",
+          "representative": "460",
+          "model_probability": 0.007419744,
+          "exact_probability": 0.001779251,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "048",
+          "representative": "480",
+          "model_probability": 0.00737124,
+          "exact_probability": 0.001629985,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "489",
+          "representative": "498",
+          "model_probability": 0.007318407,
+          "exact_probability": 0.001608708,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "469",
+          "representative": "496",
+          "model_probability": 0.007292832,
+          "exact_probability": 0.001596115,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "346",
+          "representative": "364",
+          "model_probability": 0.007212313,
+          "exact_probability": 0.001467217,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "039",
+          "representative": "390",
+          "model_probability": 0.007188478,
+          "exact_probability": 0.00211372,
+          "fair_probability": 0.006
+        },
+        {
+          "group": "348",
+          "representative": "348",
+          "model_probability": 0.007180023,
+          "exact_probability": 0.001384938,
+          "fair_probability": 0.006
+        }
+      ],
+      "hit_rank": null,
+      "exact_hit": false,
+      "fair_coverage": 0.06,
+      "fair_top_1": 0.006,
+      "fair_top_5": 0.03,
+      "estimated_coverage": 0.073698
     }
   ],
   "backtest": {
@@ -51922,7 +52339,7 @@
       "fair_top_1": 0.0060000000000000045,
       "fair_top_5": 0.030000000000000027,
       "fair_top_10": 0.06000000000000005,
-      "estimated_top_10": 0.07480565499999996
+      "estimated_top_10": 0.07477014499999995
     },
     "day": {
       "draws": 200,
@@ -51957,14 +52374,14 @@
   },
   "forward": {
     "morning": {
-      "draws": 38,
-      "top_1": 0.02631578947368421,
-      "top_5": 0.02631578947368421,
-      "top_10": 0.05263157894736842,
-      "fair_top_1": 0.006000000000000003,
+      "draws": 39,
+      "top_1": 0.02564102564102564,
+      "top_5": 0.02564102564102564,
+      "top_10": 0.05128205128205128,
+      "fair_top_1": 0.006000000000000004,
       "fair_top_5": 0.03000000000000002,
       "fair_top_10": 0.06000000000000004,
-      "estimated_top_10": 0.07162100000000002
+      "estimated_top_10": 0.07167425641025642
     },
     "day": {
       "draws": 38,
@@ -51997,5 +52414,5 @@
       "estimated_top_10": 0.07308928205128204
     }
   },
-  "official_checked_at": "2026-12-08T05:24:17.913924+00:00"
+  "official_checked_at": "2026-12-08T16:43:31.218495+00:00"
 }
