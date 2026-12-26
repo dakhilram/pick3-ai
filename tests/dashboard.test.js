@@ -329,3 +329,17 @@ test("HTML contains every required dashboard element and asset link", () => {
   assert.match(html, /<script src="app.js" defer><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="styles.css">/);
 });
+
+
+test("manual updater opens the authenticated GitHub workflow without credentials", () => {
+  const html = fs.readFileSync(require.resolve("../web/index.html"), "utf8");
+  const update = fs.readFileSync(require.resolve("../.github/workflows/update.yml"), "utf8");
+  const link = html.match(/<a id="manualCheck"[^>]*>/)?.[0];
+  assert.ok(link);
+  assert.match(link, /href="https:\/\/github\.com\/dakhilram\/pick3-ai\/actions\/workflows\/update\.yml"/);
+  assert.match(link, /target="_blank"/);
+  assert.match(link, /rel="noopener noreferrer"/);
+  assert.match(html, /id="manualCheckHelp"/);
+  assert.match(html, /Refresh Latest Results only reloads published data/);
+  assert.match(update, /^  workflow_dispatch:$/m);
+});
