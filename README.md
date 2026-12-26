@@ -12,6 +12,22 @@ Model probabilities are uncalibrated estimates. Fair-random benchmarks count the
 
 The legacy `scripts/train.py` and `scripts/live_tracker.py` remain in the repository because older tests and the separate laptop backend may still depend on them. Neither is called by the V2 updater or dashboard. `scripts/package_site.py` publishes only active V2 assets and `predictions.json`; older data files remain in the repository as archives and are excluded from the deployed site.
 
+## Monthly matches
+
+The dashboard's Monthly matches panel defaults to the current Texas calendar month
+and allows choosing earlier months. It lists actual results, the matching Any
+Order group, rank, date, and scheduled Central draw time. Counts are based only
+on completed results with stored pre-draw forecasts, not the current Top 10 or
+walk-forward backtest. Each date/session counts once.
+
+## Release safety
+
+Use a feature branch and pull request for application changes. The PR check and
+both Pages deployment paths run the offline release checks before packaging.
+The previous live application and its publication are preserved at
+`backup/pre-monthly-matches-20261226`. See [release and rollback guidance](docs/RELEASE_SAFETY.md)
+to restore application code without overwriting newer forecast history.
+
 ## Verify locally
 
 ```text

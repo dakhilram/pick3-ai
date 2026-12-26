@@ -111,3 +111,12 @@ footer { padding: 18px 0 45px; color: #a7becb; font-size: 12px; line-height: 1.7
   .history-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-item { width: 100%; }
 }
+
+
+.match-summary { font-size: clamp(21px, 3vw, 30px); color: #adf1d4; font-weight: 850; margin: 0; font-variant-numeric: tabular-nums; }
+.match-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.match-card { background: #1a2c40; border: 1px solid #385971; border-radius: 12px; padding: 16px; min-width: 0; }
+.match-card h3 { font-size: 16px; margin: 0; }
+.match-card p { margin: 7px 0 0; }
+.match-numbers { color: #d5f6e9; font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .match-list { grid-template-columns: 1fr; } }
