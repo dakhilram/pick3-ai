@@ -12,6 +12,17 @@ Model probabilities are uncalibrated estimates. Fair-random benchmarks count the
 
 The legacy `scripts/train.py` and `scripts/live_tracker.py` remain in the repository because older tests and the separate laptop backend may still depend on them. Neither is called by the V2 updater or dashboard. `scripts/package_site.py` publishes only active V2 assets and `predictions.json`; older data files remain in the repository as archives and are excluded from the deployed site.
 
+## Manual official-result checks
+
+The dashboard has two different controls. **Refresh Latest Results** reloads the
+already-published dataset, without starting a GitHub workflow. **Run Official
+Update on GitHub** opens the exact updater workflow in a separate tab. If a draw
+is overdue, sign in with repository access, choose **Run workflow** on `main`,
+and return to refresh the app after the job finishes. The workflow checks the
+official archives and publishes only verified new results; if there is no new
+result, it leaves the dataset unchanged. No access token is stored in the
+public GitHub Pages frontend. Scheduled updates continue as before.
+
 ## Monthly matches
 
 The dashboard's Monthly matches panel defaults to the current Texas calendar month
