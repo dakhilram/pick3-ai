@@ -1,0 +1,23 @@
+name: Isolated model research checks
+on:
+  push:
+    branches: ['experiment/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify research protocol
+        run: python -m unittest discover -s tests -p test_model_experiment.py -v
+      - name: Verify unchanged production application
+        run: bash scripts/check_release.sh
+      - name: Package without deployment
+        run: python scripts/package_site.py

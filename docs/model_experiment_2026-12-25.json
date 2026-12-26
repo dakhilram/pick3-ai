@@ -1,0 +1,358 @@
+{
+  "experiment": "v2_top10_challenger_fixed_2026_12_25",
+  "source": "https://www.texaslottery.com/export/sites/lottery/Games/Pick_3/Winning_Numbers/",
+  "ordered_archive_sha256": "23a8562d0f43c5bf9a02f46698a27df14ab45a5a4b87b2efeabb3a7ab6fb1047",
+  "ordered_draws": 26432,
+  "validation_period": [
+    "2024-01-01",
+    "2024-12-31"
+  ],
+  "holdout_period": [
+    "2025-01-01",
+    "2026-12-25"
+  ],
+  "candidate_specs": [
+    [
+      "short_positional",
+      "position",
+      120,
+      40,
+      0.25,
+      2.0
+    ],
+    [
+      "pooled_positional",
+      "position",
+      960,
+      320,
+      0.0,
+      2.0
+    ],
+    [
+      "long_positional",
+      "position",
+      960,
+      320,
+      0.25,
+      2.0
+    ],
+    [
+      "session_positional",
+      "position",
+      960,
+      320,
+      0.5,
+      2.0
+    ],
+    [
+      "strong_shrinkage",
+      "position",
+      240,
+      80,
+      0.25,
+      10.0
+    ],
+    [
+      "very_long_positional",
+      "position",
+      2400,
+      800,
+      0.15,
+      2.0
+    ],
+    [
+      "group_frequency_960",
+      "group",
+      960,
+      0,
+      0.0,
+      240.0
+    ],
+    [
+      "group_frequency_2400",
+      "group",
+      2400,
+      0,
+      0.0,
+      600.0
+    ]
+  ],
+  "selection_metric": "validation Top 10 Any Order hits, ties fixed candidate order",
+  "selected_challenger": "strong_shrinkage",
+  "validation": {
+    "current_v2": {
+      "draws": 1256,
+      "top_1_hits": 5,
+      "top_5_hits": 36,
+      "top_10_hits": 76,
+      "top_1_rate": 0.00398089,
+      "top_5_rate": 0.02866242,
+      "top_10_rate": 0.06050955,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "short_positional": {
+      "draws": 1256,
+      "top_1_hits": 4,
+      "top_5_hits": 26,
+      "top_10_hits": 69,
+      "top_1_rate": 0.00318471,
+      "top_5_rate": 0.02070064,
+      "top_10_rate": 0.05493631,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "pooled_positional": {
+      "draws": 1256,
+      "top_1_hits": 6,
+      "top_5_hits": 36,
+      "top_10_hits": 67,
+      "top_1_rate": 0.00477707,
+      "top_5_rate": 0.02866242,
+      "top_10_rate": 0.05334395,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "long_positional": {
+      "draws": 1256,
+      "top_1_hits": 4,
+      "top_5_hits": 30,
+      "top_10_hits": 61,
+      "top_1_rate": 0.00318471,
+      "top_5_rate": 0.02388535,
+      "top_10_rate": 0.04856688,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "session_positional": {
+      "draws": 1256,
+      "top_1_hits": 8,
+      "top_5_hits": 26,
+      "top_10_hits": 66,
+      "top_1_rate": 0.00636943,
+      "top_5_rate": 0.02070064,
+      "top_10_rate": 0.05254777,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "strong_shrinkage": {
+      "draws": 1256,
+      "top_1_hits": 7,
+      "top_5_hits": 33,
+      "top_10_hits": 77,
+      "top_1_rate": 0.00557325,
+      "top_5_rate": 0.02627389,
+      "top_10_rate": 0.06130573,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "very_long_positional": {
+      "draws": 1256,
+      "top_1_hits": 4,
+      "top_5_hits": 30,
+      "top_10_hits": 63,
+      "top_1_rate": 0.00318471,
+      "top_5_rate": 0.02388535,
+      "top_10_rate": 0.05015924,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "group_frequency_960": {
+      "draws": 1256,
+      "top_1_hits": 4,
+      "top_5_hits": 24,
+      "top_10_hits": 59,
+      "top_1_rate": 0.00318471,
+      "top_5_rate": 0.01910828,
+      "top_10_rate": 0.04697452,
+      "fair_top_10_expected_hits": 75.36
+    },
+    "group_frequency_2400": {
+      "draws": 1256,
+      "top_1_hits": 6,
+      "top_5_hits": 37,
+      "top_10_hits": 72,
+      "top_1_rate": 0.00477707,
+      "top_5_rate": 0.0294586,
+      "top_10_rate": 0.05732484,
+      "fair_top_10_expected_hits": 75.36
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "draws": 2484,
+      "top_1_hits": 19,
+      "top_5_hits": 70,
+      "top_10_hits": 135,
+      "top_1_rate": 0.00764895,
+      "top_5_rate": 0.02818035,
+      "top_10_rate": 0.05434783,
+      "fair_top_10_expected_hits": 149.04
+    },
+    "challenger": {
+      "draws": 2484,
+      "top_1_hits": 18,
+      "top_5_hits": 74,
+      "top_10_hits": 131,
+      "top_1_rate": 0.00724638,
+      "top_5_rate": 0.02979066,
+      "top_10_rate": 0.05273752,
+      "fair_top_10_expected_hits": 149.04
+    },
+    "lift_percentage_points": -0.161031,
+    "challenger_only_hits": 12,
+    "baseline_only_hits": 16,
+    "one_sided_paired_p": 0.82753577,
+    "one_sided_fair_max_coverage_p": 0.94360576,
+    "historical_screening_criteria": {
+      "validation_improvement": true,
+      "holdout_lift_at_least_half_percentage_point": false,
+      "paired_p_below_0_05": false,
+      "fair_p_below_0_05": false
+    },
+    "historical_screening_pass": false,
+    "promote_to_production": false,
+    "prospective_confirmation_required": true
+  },
+  "holdout_by_session": {
+    "morning": {
+      "baseline": {
+        "draws": 621,
+        "top_1_hits": 5,
+        "top_5_hits": 19,
+        "top_10_hits": 35,
+        "top_1_rate": 0.00805153,
+        "top_5_rate": 0.03059581,
+        "top_10_rate": 0.05636071,
+        "fair_top_10_expected_hits": 37.26
+      },
+      "challenger": {
+        "draws": 621,
+        "top_1_hits": 5,
+        "top_5_hits": 20,
+        "top_10_hits": 35,
+        "top_1_rate": 0.00805153,
+        "top_5_rate": 0.03220612,
+        "top_10_rate": 0.05636071,
+        "fair_top_10_expected_hits": 37.26
+      }
+    },
+    "day": {
+      "baseline": {
+        "draws": 621,
+        "top_1_hits": 5,
+        "top_5_hits": 21,
+        "top_10_hits": 33,
+        "top_1_rate": 0.00805153,
+        "top_5_rate": 0.03381643,
+        "top_10_rate": 0.0531401,
+        "fair_top_10_expected_hits": 37.26
+      },
+      "challenger": {
+        "draws": 621,
+        "top_1_hits": 4,
+        "top_5_hits": 19,
+        "top_10_hits": 31,
+        "top_1_rate": 0.00644122,
+        "top_5_rate": 0.03059581,
+        "top_10_rate": 0.04991948,
+        "fair_top_10_expected_hits": 37.26
+      }
+    },
+    "evening": {
+      "baseline": {
+        "draws": 621,
+        "top_1_hits": 2,
+        "top_5_hits": 14,
+        "top_10_hits": 38,
+        "top_1_rate": 0.00322061,
+        "top_5_rate": 0.02254428,
+        "top_10_rate": 0.06119163,
+        "fair_top_10_expected_hits": 37.26
+      },
+      "challenger": {
+        "draws": 621,
+        "top_1_hits": 2,
+        "top_5_hits": 18,
+        "top_10_hits": 35,
+        "top_1_rate": 0.00322061,
+        "top_5_rate": 0.02898551,
+        "top_10_rate": 0.05636071,
+        "fair_top_10_expected_hits": 37.26
+      }
+    },
+    "night": {
+      "baseline": {
+        "draws": 621,
+        "top_1_hits": 7,
+        "top_5_hits": 16,
+        "top_10_hits": 29,
+        "top_1_rate": 0.01127214,
+        "top_5_rate": 0.0257649,
+        "top_10_rate": 0.04669887,
+        "fair_top_10_expected_hits": 37.26
+      },
+      "challenger": {
+        "draws": 621,
+        "top_1_hits": 7,
+        "top_5_hits": 17,
+        "top_10_hits": 30,
+        "top_1_rate": 0.01127214,
+        "top_5_rate": 0.0273752,
+        "top_10_rate": 0.04830918,
+        "fair_top_10_expected_hits": 37.26
+      }
+    }
+  },
+  "holdout_by_year": {
+    "2025": {
+      "baseline": {
+        "draws": 1252,
+        "top_1_hits": 11,
+        "top_5_hits": 38,
+        "top_10_hits": 70,
+        "top_1_rate": 0.00878594,
+        "top_5_rate": 0.03035144,
+        "top_10_rate": 0.05591054,
+        "fair_top_10_expected_hits": 75.12
+      },
+      "challenger": {
+        "draws": 1252,
+        "top_1_hits": 11,
+        "top_5_hits": 38,
+        "top_10_hits": 69,
+        "top_1_rate": 0.00878594,
+        "top_5_rate": 0.03035144,
+        "top_10_rate": 0.05511182,
+        "fair_top_10_expected_hits": 75.12
+      }
+    },
+    "2026": {
+      "baseline": {
+        "draws": 1232,
+        "top_1_hits": 8,
+        "top_5_hits": 32,
+        "top_10_hits": 65,
+        "top_1_rate": 0.00649351,
+        "top_5_rate": 0.02597403,
+        "top_10_rate": 0.05275974,
+        "fair_top_10_expected_hits": 73.92
+      },
+      "challenger": {
+        "draws": 1232,
+        "top_1_hits": 7,
+        "top_5_hits": 36,
+        "top_10_hits": 62,
+        "top_1_rate": 0.00568182,
+        "top_5_rate": 0.02922078,
+        "top_10_rate": 0.05032468,
+        "fair_top_10_expected_hits": 73.92
+      }
+    }
+  },
+  "combined_forecast_seconds_by_model": {
+    "current_v2": 6.779,
+    "short_positional": 0.35,
+    "pooled_positional": 0.873,
+    "long_positional": 0.859,
+    "session_positional": 0.85,
+    "strong_shrinkage": 1.222,
+    "very_long_positional": 1.774,
+    "group_frequency_960": 0.599,
+    "group_frequency_2400": 1.24
+  },
+  "note": "Historical scheduled-order simulation. Archive publication timing is not available. Holdout is reserved in this run, not necessarily previously unobserved public history. No automatic promotion; no predictive advantage is claimed."
+}
