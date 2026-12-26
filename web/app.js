@@ -212,6 +212,80 @@ function renderHistory() {
   }));
 }
 
+// Only completed results with an archived pre-draw forecast count. A matching
+// combination is one draw, regardless of the order of its three digits.
+function monthlyMatches(results, month) {
+  const scored = new Map();
+  for (const row of results) {
+    if (!row || typeof row.draw_date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.draw_date) ||
+        row.draw_date.slice(0, 7) !== month || !SESSIONS.includes(row.session) ||
+        typeof row.actual !== "string" || !/^\d{3}$/.test(row.actual) || !Number.isFinite(Date.parse(row.published_at)) ||
+        !Array.isArray(row.predictions) || row.predictions.length !== 10) continue;
+    const group = combination(row.actual);
+    const rank = row.predictions.findIndex(pick => pick?.group === group) + 1;
+    scored.set(`${row.draw_date}/${row.session}`, {
+      date: row.draw_date, session: row.session, actual: row.actual, group, rank
+    });
+  }
+  return {
+    scored: scored.size,
+    matches: [...scored.values()].filter(row => row.rank).sort((a, b) =>
+      b.date.localeCompare(a.date) || SESSIONS.indexOf(b.session) - SESSIONS.indexOf(a.session))
+  };
+}
+
+function centralMonth(now = new Date()) {
+  const {year, month} = localParts(now);
+  return `${year}-${String(month).padStart(2, "0")}`;
+}
+
+function monthLabel(month) {
+  return new Intl.DateTimeFormat("en-US", {timeZone: "UTC", year: "numeric", month: "long"})
+    .format(new Date(month + "-01T12:00:00Z"));
+}
+
+function drawTime(session) {
+  const [hour, minute] = TIMES[session];
+  return new Date(Date.UTC(2020, 0, 1, hour, minute)).toLocaleTimeString("en-US", {
+    timeZone: "UTC", hour: "numeric", minute: "2-digit"
+  }) + " Central";
+}
+
+function renderMonthlyMatches(now = new Date()) {
+  // The new panel is independent of the forecast UI; cached older HTML can
+  // safely coexist with the updated script during a Pages release.
+  const select = $("matchMonth"), summary = $("matchSummary"), list = $("matchList");
+  if (!select || !summary || !list) return;
+  const current = centralMonth(now);
+  const months = [...new Set([current, ...data.results.map(row => typeof row?.draw_date === "string" ? row.draw_date.slice(0, 7) : "")
+    .filter(month => /^\d{4}-(0[1-9]|1[0-2])$/.test(month))])].sort().reverse();
+  const selected = months.includes(select.value) ? select.value : current;
+  select.replaceChildren(...months.map(month => {
+    const option = el("option", null, monthLabel(month));
+    option.value = month;
+    return option;
+  }));
+  select.value = selected;
+  const {scored, matches} = monthlyMatches(data.results, selected);
+  summary.textContent = `${matches.length} matched ${matches.length === 1 ? "draw" : "draws"} of ${scored} scored ${scored === 1 ? "draw" : "draws"}`;
+  if (!matches.length) {
+    list.replaceChildren(el("p", "muted", scored ? "No Top 10 matches this month." :
+      "No completed draws with a published forecast for this month yet."));
+    return;
+  }
+  list.replaceChildren(...matches.map(row => {
+    const card = el("article", "match-card");
+    const date = new Date(row.date + "T12:00:00Z").toLocaleDateString("en-US", {
+      timeZone: "UTC", year: "numeric", month: "short", day: "numeric"
+    });
+    card.append(el("h3", null, date + " · " + title(row.session)),
+      el("p", "muted", drawTime(row.session)),
+      el("p", "match-numbers", `Official ${row.actual} · Predicted ${row.group}`),
+      el("p", "hit", `Matched prediction #${row.rank}`));
+    return card;
+  }));
+}
+
 function metricTable(report, label) {
   const group = el("div", "metric-group");
   group.append(el("h4", null, `${label} · ${report.draws || 0} scored draws`));
@@ -248,6 +322,7 @@ function render() {
   renderSessions();
   renderHistory();
   renderMetrics();
+  renderMonthlyMatches();
   $("status").textContent = "Forecast data connected";
 }
 
@@ -311,6 +386,7 @@ async function refresh({manual = false} = {}) {
 }
 
 if (typeof document !== "undefined") {
+  $("matchMonth")?.addEventListener("change", () => { if (data) renderMonthlyMatches(); });
   $("historyDate").addEventListener("change", () => { if (data) renderHistory(); });
   $("sessionSelect").addEventListener("change", event => {
     selectedSession = event.target.value;
@@ -324,5 +400,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") module.exports = {
-  allNumbersText, combination, copyText, freshness, nextScheduled, numbers, valid
+  allNumbersText, combination, copyText, freshness, nextScheduled, numbers, valid, monthlyMatches, centralMonth
 };

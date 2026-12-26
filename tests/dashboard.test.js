@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const published = require("../web/data/predictions.json");
-const {allNumbersText, combination, copyText, freshness, nextScheduled, numbers, valid} = require("../web/app.js");
+const {allNumbersText, combination, copyText, freshness, nextScheduled, numbers, valid, monthlyMatches, centralMonth} = require("../web/app.js");
 
 test("the dashboard keeps the published rank and canonical three-digit strings", () => {
   valid(published);
@@ -255,4 +255,77 @@ test("failed and older refresh responses preserve the latest loaded forecast", a
     timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short"
   }).format(new Date(later.generated_at)) + " Central");
   assert.equal(requests.at(-1).url, "data/predictions.json");
+});
+
+
+test("monthly matches count each scored draw once, keep leading zeros, and exclude other months and missing forecasts", () => {
+  const picks = ["007", "049", "123", "456", "018", "222", "345", "567", "789", "009"].map(group => ({group}));
+  const row = (date, session, actual, predictions = picks) => ({
+    draw_date: date, session, actual, predictions, published_at: "2026-11-01T00:00:00Z"
+  });
+  const morning = row("2026-12-01", "morning", "700");
+  const results = [morning, morning, row("2026-12-01", "night", "940"),
+    row("2026-12-02", "day", "988"), row("2026-12-03", "day", "007", null),
+    row("2026-11-30", "night", "007"), row("2027-12-01", "night", "007"),
+    row("2026-12-04", "day", null), row("2026-12-04", "night", 700)];
+  assert.deepEqual(monthlyMatches(results, "2026-12"), {
+    scored: 3, matches: [
+      {date: "2026-12-01", session: "night", actual: "940", group: "049", rank: 2},
+      {date: "2026-12-01", session: "morning", actual: "700", group: "007", rank: 1}
+    ]
+  });
+  assert.deepEqual(monthlyMatches(results, "2026-10"), {scored: 0, matches: []});
+  assert.equal(centralMonth(new Date("2027-01-01T05:59:59Z")), "2026-12");
+  assert.equal(centralMonth(new Date("2027-01-01T06:00:00Z")), "2027-01");
+});
+
+test("monthly counts agree with the stored forward result ranks", () => {
+  const months = new Set(published.results.map(row => row.draw_date.slice(0, 7)));
+  for (const month of months) {
+    const expected = published.results.filter(row => row.draw_date.startsWith(month) && row.hit_rank != null);
+    const {matches} = monthlyMatches(published.results, month);
+    assert.deepEqual(new Set(matches.map(row => `${row.date}/${row.session}/${row.rank}`)),
+      new Set(expected.map(row => `${row.draw_date}/${row.session}/${row.hit_rank}`)));
+  }
+});
+
+test("monthly panel selects Central month, displays details, and retains selected month on refresh", async () => {
+  const original = structuredClone(published);
+  const picks = ["007", "049", "123", "456", "018", "222", "345", "567", "789", "009"].map(group => ({group}));
+  original.results = [
+    {session: "day", draw_date: "2026-11-01", actual: "700", published_at: "2026-10-31T20:00:00Z", predictions: picks},
+    {session: "night", draw_date: "2026-11-01", actual: "999", published_at: "2026-10-31T20:00:00Z", predictions: picks},
+    {session: "evening", draw_date: "2026-10-31", actual: "940", published_at: "2026-10-31T15:00:00Z", predictions: picks}
+  ];
+  const harness = await bootDashboard(original);
+  const {ids} = harness;
+  assert.equal(ids.matchMonth.value, "2026-11");
+  assert.equal(ids.matchSummary.textContent, "1 matched draw of 2 scored draws");
+  assert.equal(ids.matchList.children.length, 1);
+  assert.match(ids.matchList.children[0].children[0].textContent, /Nov 1, 2026 · Day/);
+  assert.equal(ids.matchList.children[0].children[1].textContent, "12:27 PM Central");
+  assert.equal(ids.matchList.children[0].children[2].textContent, "Official 700 · Predicted 007");
+  assert.equal(ids.matchList.children[0].children[3].textContent, "Matched prediction #1");
+  ids.matchMonth.value = "2026-10";
+  ids.matchMonth.events.change();
+  assert.equal(ids.matchSummary.textContent, "1 matched draw of 1 scored draw");
+  const updated = structuredClone(original);
+  updated.generated_at = new Date(Date.parse(original.generated_at) + 60000).toISOString();
+  updated.results.push({session: "night", draw_date: "2026-11-02", actual: "940", published_at: "2026-11-01T20:00:00Z", predictions: picks});
+  harness.setFetch(async () => ({ok: true, json: async () => updated}));
+  await ids.refreshLatest.events.click();
+  assert.equal(ids.matchMonth.value, "2026-10");
+  ids.matchMonth.value = "2026-11";
+  ids.matchMonth.events.change();
+  assert.equal(ids.matchSummary.textContent, "2 matched draws of 3 scored draws");
+  assert.equal(ids.matchList.children[0].children[1].textContent, "10:12 PM Central");
+});
+
+test("HTML contains every required dashboard element and asset link", () => {
+  const html = fs.readFileSync(require.resolve("../web/index.html"), "utf8");
+  const js = fs.readFileSync(require.resolve("../web/app.js"), "utf8");
+  const ids = [...js.matchAll(/\$\("([a-zA-Z]+)"\)/g)].map(match => match[1]);
+  for (const id of new Set(ids)) assert.equal([...html.matchAll(new RegExp('id="' + id + '"', 'g'))].length, 1, id);
+  assert.match(html, /<script src="app.js" defer><\/script>/);
+  assert.match(html, /<link rel="stylesheet" href="styles.css">/);
 });
