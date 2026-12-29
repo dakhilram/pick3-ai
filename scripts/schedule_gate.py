@@ -8,7 +8,8 @@ DRAW_TIMES = {'morning': (10, 0), 'day': (12, 27),
               'evening': (18, 0), 'night': (22, 12)}
 # Compatibility helpers for the legacy lightweight test suite. Production
 # checks run on every scheduled Actions invocation, including delayed starts.
-CHECKS = ((10, 6), (12, 33), (18, 6), (22, 18))
+CHECKS = tuple(divmod(hour * 60 + minute + 10, 60)
+               for hour, minute in DRAW_TIMES.values())
 
 
 def should_check(when, event='schedule'):
