@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,19 +38,26 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-dist
+          name: ${{ env.PAGES_ARTIFACT }}
       - name: Wait for artifact indexing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in {1..12}; do
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
-              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
-            if [ "$count" -ge 1 ]; then exit 0; fi
+              --jq "[.artifacts[] | select(.name == \"$PAGES_ARTIFACT\")] | length")
+            if [ "$count" -eq 1 ]; then exit 0; fi
+            if [ "$count" -gt 1 ]; then
+              echo '::error::Multiple artifacts for this deployment attempt'
+              exit 1
+            fi
             sleep 5
           done
           echo '::error::Pages artifact was not indexed after one minute'
           exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
       - name: Verify live commit and dataset
         run: python scripts/verify_site.py
