@@ -1,16 +1,24 @@
 name: Verify official draws and publish Pick3 AI V2
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/v2.py'
+      - 'scripts/schedule_gate.py'
+      - 'tests/test_v2.py'
+      - '.github/workflows/update.yml'
   workflow_dispatch:
   schedule:
-    # One check ten minutes after each official Texas draw, Monday-Saturday.
-    - cron: '10 10 * * 1-6'
-      timezone: America/Chicago
-    - cron: '37 12 * * 1-6'
-      timezone: America/Chicago
-    - cron: '10 18 * * 1-6'
-      timezone: America/Chicago
-    - cron: '22 22 * * 1-6'
-      timezone: America/Chicago
+    # First checks: 10:06, 12:33, 18:06, 22:18 Central, in both CDT and CST.
+    # Later checks catch official publication and delayed Actions runners.
+    - cron: '6,26,56 15,16 * * *'
+    - cron: '33,53 17,18 * * *'
+    - cron: '13 18,19 * * *'
+    - cron: '6,26,56 23,0 * * *'
+    - cron: '18,38,58 3,4 * * *'
+    - cron: '18 5 * * *'
+    # Independent backup checks reduce the impact of delayed or dropped cron events.
+    - cron: '7,37 0-5,15-19,23 * * *'
 permissions:
   actions: read
   contents: write
@@ -23,6 +31,8 @@ jobs:
       group: pick3-updater
       cancel-in-progress: false
       queue: max
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +45,7 @@ jobs:
         env:
           CRON: ${{ github.event.schedule }}
         run: |
-          echo "Trigger: $GITHUB_EVENT_NAME; cron: ${CRON:-manual}"
+          echo "Trigger: $GITHUB_EVENT_NAME; cron: ${CRON:-manual-or-push}"
           date -u '+Updater started %Y-%m-%dT%H:%M:%SZ'
       - name: Install IANA time-zone data
         run: python -m pip install 'tzdata>=2025.2'
@@ -70,6 +80,7 @@ jobs:
               assert all(len(p['group'])==3 and ''.join(sorted(p['group']))==p['group'] for p in picks)
           PY
       - name: Commit verified data
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -78,11 +89,12 @@ jobs:
             git commit -m 'Publish verified Pick3 AI V2 forecasts'
             git pull --rebase origin main
             git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-  # Publish the latest verified dataset after each successful check.
-  # GITHUB_TOKEN data commits do not trigger pages.yml.
+  # GITHUB_TOKEN data commits do not trigger pages.yml. Deploy explicitly.
   deploy:
     needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: pick3-pages

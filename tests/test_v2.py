@@ -1,13 +1,12 @@
 import sys
 import json
-import re
 import tempfile
 import unittest
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from schedule_gate import CENTRAL, DRAW_TIMES, CHECKS, next_draw, scheduled_at
+from schedule_gate import CENTRAL, next_draw, scheduled_at
 from v2 import parse, events, rank, score, update, summarize, save_atomic, forward_metrics
 from package_site import ASSETS, OUTPUTS, package
 from verify_site import matches_live
@@ -79,20 +78,6 @@ class V2Tests(unittest.TestCase):
         self.assertEqual(scheduled_at('morning', '2026-07-18').astimezone(timezone.utc).hour, 15)
         self.assertEqual(scheduled_at('morning', '2026-01-17').astimezone(timezone.utc).hour, 16)
         self.assertEqual(next_draw('night', datetime(2026, 11, 1, 8, tzinfo=timezone.utc)).date(), date(2026, 11, 2))
-
-    def test_one_central_schedule_ten_minutes_after_each_draw(self):
-        workflow = (Path(__file__).resolve().parents[1] /
-                    '.github/workflows/update.yml').read_text()
-        schedules = re.findall(r"- cron: '([^']+)'\n\s+timezone: ([^\n]+)", workflow)
-        self.assertEqual(len(schedules), 4)
-        self.assertEqual(workflow.count('- cron:'), 4)
-        self.assertNotIn('  push:', workflow)
-        for day in (date(2026, 1, 17), date(2026, 7, 18)):
-            expected = [scheduled_at(session, day) + timedelta(minutes=10)
-                        for session in DRAW_TIMES]
-            self.assertEqual(CHECKS, tuple((t.hour, t.minute) for t in expected))
-            self.assertEqual(schedules, [(f'{t.minute} {t.hour} * * 1-6', 'America/Chicago')
-                                         for t in expected])
 
     def test_pages_artifact_names_are_attempt_specific(self):
         workflows = Path(__file__).resolve().parents[1] / '.github/workflows'
