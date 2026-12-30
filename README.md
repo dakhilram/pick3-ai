@@ -4,7 +4,7 @@ Static Texas Pick 3 research dashboard: [live site](https://dakhilram.github.io/
 
 The production updater is `scripts/v2.py`. It reads the four [official Texas Lottery CSV archives](https://www.texaslottery.com/export/sites/lottery/Games/Pick_3/Winning_Numbers/download.html). A single lightweight positional-frequency engine scores all 1,000 ordered three-digit results. Recent global history forms a shared prior; each session adds a smaller adjustment. For Any Order, it sums the masses of distinct permutations and publishes ten unique groups per session. Exact, Any Order, Exact/Any, and Combo are interpretations of those same outcomes.
 
-Draws are scheduled Monday–Saturday at 10:00 a.m., 12:27 p.m., 6:00 p.m., and 10:12 p.m. America/Chicago. One workflow is scheduled ten minutes after each draw (10:10 a.m., 12:37 p.m., 6:10 p.m., and 10:22 p.m. Central), Monday–Saturday, with no recovery schedule. GitHub Actions may start late or drop a scheduled run, and official results may appear late. A delayed result is picked up during the next normal check or an explicitly requested manual run. A row is processed only after its scheduled drawing and only when it is present in the official archive.
+Draws are scheduled Monday–Saturday at 10:00 a.m., 12:27 p.m., 6:00 p.m., and 10:12 p.m. America/Chicago. The first scheduled checks are six minutes after each draw, with retries. GitHub Actions may start late, and official results may appear late. A row is processed only after its scheduled drawing and only when it is present in the official archive.
 
 `web/data/predictions.json` is the single atomic publication. It contains the latest forecasts, every V2 publication snapshot, verified results, walk-forward historical rates, and forward rates. The updater scores the latest snapshot published before a draw, then generates fresh forecasts for all four sessions. Repeated runs with no new official draw leave the file unchanged. Previously published snapshots are retained unchanged.
 
@@ -21,7 +21,7 @@ is overdue, sign in with repository access, choose **Run workflow** on `main`,
 and return to refresh the app after the job finishes. The workflow checks the
 official archives and publishes only verified new results; if there is no new
 result, it leaves the dataset unchanged. No access token is stored in the
-public GitHub Pages frontend. Each successful updater run deploys the latest verified dataset, even if no new result was available.
+public GitHub Pages frontend. Scheduled updates continue as before.
 
 ## Monthly matches
 
